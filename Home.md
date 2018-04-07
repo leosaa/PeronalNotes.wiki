@@ -9,6 +9,9 @@ yum -y install vim lsof xfsprogs
 setenforce 0
 sed -i 's/SELINUX=enforcing/SELINUX=disabled/' /etc/sysconfig/selinux
 ```
+## Change hostname
+sed -i 's/HOSTNAME=localhost.localdomain/HOSTNAME=ppfe02/'
+
 ## I like whole directory in my prompt
 ```
 sed -i 's/\\W\]/\\w\]/' /etc/bashrc
