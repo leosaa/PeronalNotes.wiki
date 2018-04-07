@@ -14,7 +14,7 @@ sed -i 's/SELINUX=enforcing/SELINUX=permissive/' /etc/sysconfig/selinux
 sed -i 's/\\W\]/\\w\]/' /etc/bashrc
 ```
 
-## move var to a new partition, ie /mnt
+## Move var to a new partition, ie /mnt
 ```
 mkfs.xfs /dev/xvdf1
 mount /dev/xvdf1 /mnt
