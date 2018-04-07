@@ -7,7 +7,7 @@ yum -y install vim lsof xfsprogs
 ## Disable selinux
 ```
 setenforce 0
-sed -i 's/SELINUX=enforcing/SELINUX=permissive/' /etc/sysconfig/selinux
+sed -i 's/SELINUX=enforcing/SELINUX=disabled/' /etc/sysconfig/selinux
 ```
 ## I like whole directory in my prompt
 ```
