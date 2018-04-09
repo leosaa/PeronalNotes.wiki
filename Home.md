@@ -2,7 +2,7 @@
 
 ## install additional progs
 ```
-yum -y install vim lsof xfsprogs
+yum -y install vim lsof xfsprogs wget
 ```
 ## Disable selinux
 ```
@@ -17,7 +17,7 @@ sed -i 's/HOSTNAME=localhost.localdomain/HOSTNAME=ppfe02/'
 sed -i 's/\\W\]/\\w\]/' /etc/bashrc
 ```
 
-## Move var to a new partition, ie /mnt
+## Move var to a new partition, i.e. /mnt
 ```
 mkfs.xfs /dev/xvdf1
 mount /dev/xvdf1 /mnt
@@ -27,4 +27,29 @@ echo "$UUID /var xfs defaults 0 0 " >> /etc/fstab
 mv /var /var-old
 mkdir /var
 mount /var
+```
+
+## Installing MySQL
+```
+rpm -ivh https://dev.mysql.com/get/mysql57-community-release-el6-11.noarch.rpm
+yum update
+yum install mysql-community-server
+/etc/init.d/mysqld start
+```
+
+### If you want to reset the root password
+```
+/etc/init.d/mysqld stop
+mysqld_safe --skip-grant-tables --skip-networking &
+mysql -uroot
+ALTER USER 'root'@'localhost' IDENTIFIED BY 'secretpassWd';
+kill `cat /var/run/mysqld/mysqld.pid `
+/etc/init.d/mysqld start
+mysql -uroot -psecretpassWd
+```
+
+## Enable EPEL
+```
+wget https://dl.fedoraproject.org/pub/epel/epel-release-latest-6.noarch.rpm
+yum localinstall epel-release-latest-6.noarch.rpm
 ```
