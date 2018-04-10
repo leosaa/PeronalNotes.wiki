@@ -42,6 +42,7 @@ yum install mysql-community-server
 /etc/init.d/mysqld stop
 mysqld_safe --skip-grant-tables --skip-networking &
 mysql -uroot
+FLUSH PRIVILEGES;
 ALTER USER 'root'@'localhost' IDENTIFIED BY 'secretpassWd';
 kill `cat /var/run/mysqld/mysqld.pid `
 /etc/init.d/mysqld start
@@ -52,4 +53,11 @@ mysql -uroot -psecretpassWd
 ```
 wget https://dl.fedoraproject.org/pub/epel/epel-release-latest-6.noarch.rpm
 yum localinstall epel-release-latest-6.noarch.rpm
+```
+## Installing php 5.6 
+```
+yum install yum-utils
+yum-config-manager --enable remi-php56
+yum update
+yum install php php-mcrypt php-cli php-gd php-curl php-mysql php-ldap php-zip php-fileinfo
 ```
