@@ -2,7 +2,7 @@
 
 ## install additional progs
 ```
-yum -y install vim lsof xfsprogs wget
+yum -y install vim lsof xfsprogs wget net-tools
 ```
 ## Disable selinux
 ```
